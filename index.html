@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-7Tyfy/TuAFk8j0r5rdf3WnWE8cpWUokEtBbSKeJzb7w=';style-src 'unsafe-inline';img-src 'self';manifest-src 'self';worker-src 'self';connect-src 'none';form-action 'none';base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#16303f">
+<meta name="apple-mobile-web-app-title" content="Rosa dei Venti">
+<title>La Rosa dei Venti</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-180.png">
+<style>:root{--carta:#f3f6f8;--foglio:#fff;--inchiostro:#16303f;--tenue:#516877;--riga:#d5dfe5;--mare:#17506b;--mare-ch:#e2eef4;--rosa:#ab2f55;--rosa-ch:#fbe9ef;--edu:#1d6b57;--edu-ch:#e1f1ec;--vol:#8a5200;--vol-ch:#fbeed8;--r:10px;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font:16px/1.5 "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.75rem;line-height:1.2;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h1:focus{outline:none}
+h2{font-size:1.125rem;line-height:1.3;font-weight:700}
+a{color:var(--mare)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #e58aa6;outline-offset:2px}
+.tenue{color:var(--tenue)}
+.guscio{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100dvh}
+.lato{background:var(--inchiostro);color:#fff;padding:20px 12px calc(16px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100dvh;overflow:auto}
+.marchio{display:flex;align-items:center;gap:10px;padding:0 8px 20px;font-weight:700;line-height:1.2}
+.marchio svg{width:42px;height:42px;flex:none}
+.voce{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:8px;border:0;background:none;color:#d3e0e8;text-decoration:none;text-align:left;cursor:pointer;width:100%}
+.voce svg{width:22px;height:22px;flex:none}
+.voce:hover{background:#ffffff14}
+.voce[aria-current]{background:#fff;color:var(--inchiostro);font-weight:650}
+.spinta{margin-top:auto}
+main{padding:32px 36px 64px;max-width:1060px;width:100%}
+.testata{display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.indietro{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;border-radius:8px;border:1px solid #a9bbc6;background:#fff;font-weight:600;cursor:pointer;text-decoration:none;color:var(--inchiostro)}
+.btn:hover{background:var(--mare-ch)}
+.btn.primo{background:var(--mare);border-color:var(--mare);color:#fff}.btn.primo:hover{background:#0f3e54}
+.btn.pericolo{color:#a01f2c;border-color:#d9a3a9}.btn.pericolo:hover{background:#fdeeee}
+.btn.nudo{border-color:transparent;background:none;color:var(--mare);padding-inline:8px}
+.btn:disabled{opacity:.55;cursor:default}
+.azioni{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.foglio{background:var(--foglio);border:1px solid var(--riga);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.foglio>h2{margin-bottom:12px}
+.foglio>p+*{margin-top:12px}
+.conti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.conto{display:block;text-decoration:none;color:inherit;background:var(--foglio);border:1px solid var(--riga);border-radius:var(--r);padding:16px 20px}
+.conto:hover{border-color:var(--mare)}
+.conto b{display:block;font-size:2.25rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.ragazzo b{color:var(--mare)}.educatore b{color:var(--edu)}.volontario b{color:var(--vol)}
+.filtri{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.filtri input{flex:1 1 240px}
+.seg{display:inline-flex;border:1px solid #a9bbc6;border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;min-height:44px;padding:8px 16px;cursor:pointer;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--inchiostro);color:#fff}
+.seg button:focus-visible{outline-offset:-4px}
+.elenco{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--riga);border-radius:var(--r);overflow:hidden}
+.elenco li+li{border-top:1px solid var(--riga)}
+.elenco a{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:4px 14px;align-items:center;padding:11px 16px;text-decoration:none;color:inherit;min-height:64px}
+.elenco a:hover{background:#f6fafc}
+.elenco a:focus-visible{outline-offset:-3px}
+.elenco strong{display:block}
+.piccolo{font-size:.875rem}
+.sigla{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:none}
+.sigla.ragazzo{background:var(--mare-ch);color:var(--mare)}.sigla.educatore{background:var(--edu-ch);color:var(--edu)}.sigla.volontario{background:var(--vol-ch);color:var(--vol)}
+.tag{display:inline-block;font-size:.8125rem;font-weight:600;padding:2px 9px;border-radius:6px;background:#e8eef2;color:#38505f}
+.tag.manca{background:var(--rosa-ch);color:#8d2143}
+.tag.educatore{background:var(--edu-ch);color:var(--edu)}.tag.volontario{background:var(--vol-ch);color:var(--vol)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.vuoto{text-align:center;padding:40px 20px}.vuoto .azioni{justify-content:center;margin-top:16px}
+.persona{display:flex;gap:16px;align-items:center;min-width:0}.persona>div:last-child{min-width:0}
+.persona .sigla{width:60px;height:60px;font-size:1.15rem}
+.attenzione{border-color:#e3a5b8;background:var(--rosa-ch)}
+.attenzione h2{color:#8d2143}
+.pre{white-space:pre-wrap}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 20px;margin:0}
+dt{font-size:.875rem;color:var(--tenue)}dd{margin:0;white-space:pre-wrap}
+dl .largo{grid-column:1/-1}
+.ref{padding:14px 0;display:flex;gap:10px 16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.ref+.ref{border-top:1px solid var(--riga)}.ref:first-of-type{padding-top:0}
+.ref>div:first-child{flex:1 1 260px;min-width:0}
+.griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.griglia .largo{grid-column:1/-1}
+.campo{display:flex;flex-direction:column;gap:5px;min-width:0}
+.campo label,.campo .et{font-weight:600;font-size:.9375rem}
+.campo .aiuto{font-size:.875rem;color:var(--tenue)}
+.errore{color:#a01f2c;font-weight:600;font-size:.9rem}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #93a8b5;border-radius:8px;background:#fff}
+input[type=date]{-webkit-appearance:none;appearance:none}
+textarea{min-height:92px;resize:vertical}
+[aria-invalid=true]{border-color:#a01f2c!important;box-shadow:0 0 0 1px #a01f2c}
+.spunta{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 0;cursor:pointer}
+.spunta input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--mare)}
+fieldset{border:1px solid var(--riga);border-radius:var(--r);padding:16px;margin:0 0 14px;min-width:0}
+legend{font-weight:700;padding:0 6px}
+.salva{position:sticky;bottom:0;background:var(--carta);border-top:1px solid var(--riga);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;z-index:2}
+.avviso{border:1px solid var(--riga);border-left:0;border-right:0;background:var(--mare-ch);padding:12px 16px;margin-bottom:16px;border-radius:8px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.grida{background:#8d1433;color:#fff;border-radius:var(--r);padding:18px 20px;margin:16px 0}
+.grida strong{display:block;font-size:1.45rem;line-height:1.2;text-transform:uppercase;letter-spacing:.01em;margin-bottom:6px}
+.righe{list-style:none;padding:0;margin:0}
+.righe li{display:flex;gap:10px 16px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--riga)}
+.righe li:first-child{border-top:0;padding-top:0}
+.righe li>div:first-child{flex:1 1 280px;min-width:0}
+.soglia{min-height:100dvh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));background:var(--inchiostro)}
+.porta{background:#fff;border-radius:16px;width:100%;max-width:480px;padding:28px}
+.porta>svg.logo{width:76px;height:76px;display:block;margin:0 auto 12px}
+.porta h1{font-size:1.5rem;margin-bottom:8px}
+.porta.centro{text-align:center}.porta.centro .campo{text-align:left}
+.pila{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.pila .btn{width:100%}
+.altri{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--riga)}
+.gesto{position:relative;width:min(270px,100%);aspect-ratio:1;margin:8px auto 0;touch-action:none;user-select:none;-webkit-user-select:none;display:block;cursor:pointer}
+.gesto circle.p{fill:#a9bbc6}.gesto circle.p.on{fill:var(--rosa)}
+.gesto polyline{fill:none;stroke:var(--rosa);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+dialog{border:0;border-radius:14px;padding:24px;width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;color:inherit}
+dialog::backdrop{background:#0b1e2a99}
+dialog h2{font-size:1.25rem;margin-bottom:10px}
+dialog .azioni{margin-top:20px;justify-content:flex-end}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));background:var(--inchiostro);color:#fff;border-radius:10px;padding:10px 18px;display:flex;gap:14px;align-items:center;z-index:20;max-width:calc(100vw - 32px);width:max-content;box-shadow:0 6px 24px #0b1e2a55;border:1px solid #ffffff40}
+.toast button{background:none;border:0;color:#ffc3d4;font-weight:700;min-height:44px;cursor:pointer}
+.solo-tel{display:none}
+@media(max-width:760px){
+ .guscio{display:block}
+ .lato{position:fixed;inset:auto 0 0 0;height:auto;z-index:10;flex-direction:row;padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0;overflow:visible}
+ .lato .marchio,.solo-pc{display:none!important}.solo-tel{display:flex}
+ .voce{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;font-size:.75rem;padding:6px 2px;min-height:54px;justify-content:center;text-align:center}
+ main{padding:calc(18px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+ h1{font-size:1.5rem}
+ .foglio{padding:16px}
+ .conti{gap:8px}.conto{padding:12px}.conto b{font-size:1.75rem}
+ .griglia{grid-template-columns:minmax(0,1fr)}
+ .elenco a{grid-template-columns:44px minmax(0,1fr)}.elenco a>:nth-child(n+3){grid-column:2}
+ .seg{width:100%}.seg button{flex:1}
+ .salva{bottom:calc(63px + env(safe-area-inset-bottom))}.salva .btn{flex:1}
+ .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){.btn,.voce,.conto{transition:background-color .15s,border-color .15s}}
+@media print{.lato,.azioni,.indietro,.toast{display:none!important}.guscio{display:block}}</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Per usare il gestionale serve JavaScript attivo.</noscript>
+<script>'use strict';
+/* La Rosa dei Venti – gestionale. Tutto resta su questo dispositivo, cifrato. */
+const VERSIONE = '1.0.0', FORMATO = 'rosa-dei-venti-backup', ITER = 600000, MAX_ERRORI = 5;
+
+/* ---------- DOM ---------- */
+const $ = s => document.querySelector(s);
+function metti(e, figli) { for (const f of figli.flat(9)) if (f !== null && f !== undefined && f !== false) e.append(f); return e; }
+function h(tag, p, ...figli) {
+  const [nome, ...cl] = tag.split('.'), e = document.createElement(nome);
+  if (cl.length) e.className = cl.join(' ');
+  for (const [k, v] of Object.entries(p || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value' || k === 'checked') e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  return metti(e, figli);
+}
+function s(tag, p, ...figli) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in p) e.setAttribute(k, p[k]);
+  return metti(e, figli);
+}
+function logo() {
+  const g = [];
+  for (const [scala, giro, a, b] of [[.66, 45, '#7fa9bd', '#a9c8d6'], [1, 0, '#ab2f55', '#e58aa6']])
+    for (let i = 0; i < 4; i++) g.push(s('g', { transform: `rotate(${giro + i * 90}) scale(${scala})` },
+      s('path', { d: 'M0-46V0L10-10Z', fill: a }), s('path', { d: 'M0-46V0L-10-10Z', fill: b })));
+  return s('svg', { viewBox: '-50 -50 100 100', class: 'logo', 'aria-hidden': 'true' }, g);
+}
+const TRATTI = {
+  inizio: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z',
+  ragazzi: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 6.2M18 14.5c2.200.8 3.5 2.700 3.5 5.5',
+  educatori: 'M4 5h16v11H4zM9 20h6M12 16v4M8 9h8M8 12h5',
+  volontari: 'M12 20S4 15 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15 12 20 12 20z',
+  backup: 'M12 4v10M8 10.5l4 4 4-4M4 16v4h16v-4',
+  impostazioni: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5',
+  blocca: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'
+};
+const icona = n => s('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }, s('path', { d: TRATTI[n] }));
+
+let toastTimer;
+function toast(testo, azione, fare) {
+  $('.toast')?.remove(); clearTimeout(toastTimer);
+  const t = h('div.toast', { role: 'status' }, h('span', {}, testo), azione && h('button', { onclick: () => { t.remove(); fare(); } }, azione));
+  document.body.append(t);
+  if (azione !== 'Aggiorna') toastTimer = setTimeout(() => t.remove(), azione ? 9000 : 4500);
+}
+/* Finestra di dialogo: risolve con il valore del pulsante, null se chiusa */
+function chiedi(titolo, corpo, pulsanti, parola) {
+  return new Promise(ok => {
+    let esito = null;
+    const digita = parola && h('input', { id: 'conferma-parola', autocomplete: 'off', autocapitalize: 'characters' });
+    const d = h('dialog', { 'aria-labelledby': 'dlg-t', onclose: () => { d.remove(); ok(esito); } },
+      h('h2', { id: 'dlg-t' }, titolo), [].concat(corpo).map(x => typeof x === 'string' ? h('p', {}, x) : x),
+      parola && h('div.campo', { style: 'margin-top:14px' }, h('label', { for: 'conferma-parola' }, `Per confermare scrivi ${parola}`), digita),
+      h('div.azioni', {}, pulsanti.map(([testo, val, cl]) => {
+        const b = h('button.btn' + (cl ? '.' + cl : ''), { type: 'button', onclick: () => { esito = val; d.close(); } }, testo);
+        if (parola && val) { b.disabled = true; digita.addEventListener('input', () => b.disabled = digita.value.trim().toUpperCase() !== parola); }
+        return b;
+      })));
+    document.body.append(d); d.showModal();
+  });
+}
+/* Finestra con modulo: fare(chiudi) può lanciare un Error con il messaggio da mostrare */
+function modulo(titolo, corpo, testoOk, fare, extra) {
+  return new Promise(ok => {
+    let esito = null;
+    const err = h('p.errore', { role: 'alert' }), b = h('button.btn.primo', { type: 'submit' }, testoOk);
+    const d = h('dialog', { 'aria-labelledby': 'dlg-t', onclose: () => { d.remove(); ok(esito); } },
+      h('h2', { id: 'dlg-t' }, titolo),
+      h('form', { novalidate: true, onsubmit: async e => {
+        e.preventDefault(); err.textContent = ''; b.disabled = true;
+        try { esito = (await fare()) ?? true; d.close(); } catch (x) { err.textContent = messaggio(x); } finally { b.disabled = false; }
+      } }, corpo, err, h('div.azioni', {}, extra && extra(v => { esito = v; d.close(); }, err), h('button.btn', { type: 'button', onclick: () => d.close() }, 'Annulla'), b)));
+    document.body.append(d); d.showModal();
+  });
+}
+class Avviso extends Error {}
+function messaggio(x) {
+  if (x instanceof Avviso) return x.message;
+  console.error(x);
+  if (x?.name === 'NotAllowedError') return 'Riconoscimento annullato o non riuscito. Riprova o usa un altro metodo.';
+  if (x?.name === 'QuotaExceededError') return 'Spazio esaurito sul dispositivo: libera spazio e riprova.';
+  return 'Qualcosa non ha funzionato. Riprova.';
+}
+let nId = 0;
+function campo(etichetta, input, aiuto, largo) {
+  input.id ||= 'c' + (++nId);
+  if (aiuto) input.setAttribute('aria-describedby', input.id + '-a');
+  return h('div.campo' + (largo ? '.largo' : ''), {}, h('label', { for: input.id }, etichetta), input, aiuto && h('span.aiuto', { id: input.id + '-a' }, aiuto));
+}
+const campoPwd = (ac = 'current-password') => h('input', { type: 'password', autocomplete: ac, autocapitalize: 'off', spellcheck: 'false' });
+function mostra(...inp) {
+  return h('label.spunta', {}, h('input', { type: 'checkbox', onchange: e => inp.forEach(i => i.type = e.target.checked ? 'text' : 'password') }), h('span', {}, 'Mostra quello che scrivo'));
+}
+
+/* ---------- Database ---------- */
+let db;
+const rq = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+async function apriDb() {
+  const r = indexedDB.open('rosa-dei-venti', 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore('meta'); r.result.createObjectStore('dati', { keyPath: 'id' }); };
+  db = await rq(r);
+  db.onversionchange = () => { db.close(); location.reload(); };
+}
+const leggiMeta = k => rq(db.transaction('meta').objectStore('meta').get(k));
+function transazione(fare) {
+  return new Promise((ok, no) => {
+    const t = db.transaction(['meta', 'dati'], 'readwrite');
+    t.oncomplete = () => ok(); t.onerror = t.onabort = () => no(t.error);
+    fare(t.objectStore('meta'), t.objectStore('dati'));
+  });
+}
+const scriviMeta = (k, v) => transazione(m => v === undefined ? m.delete(k) : m.put(v, k));
+
+/* ---------- Cifratura ---------- */
+const enc = new TextEncoder(), dec = new TextDecoder(), sub = crypto.subtle;
+const caso = n => crypto.getRandomValues(new Uint8Array(n));
+const b64 = u => { let r = ''; for (let i = 0; i < u.length; i += 32768) r += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(r); };
+const da64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const aes = (raw, estraibile = false) => sub.importKey('raw', raw, 'AES-GCM', estraibile, ['encrypt', 'decrypt']);
+async function cifra(chiave, byte, aad = '') { const iv = caso(12); return { iv, ct: new Uint8Array(await sub.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(aad) }, chiave, byte)) }; }
+async function decifra(chiave, c, aad = '') { return new Uint8Array(await sub.decrypt({ name: 'AES-GCM', iv: c.iv, additionalData: enc.encode(aad) }, chiave, c.ct)); }
+async function derivaBit(segreto, salt, iter) {
+  const k = await sub.importKey('raw', enc.encode(segreto.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await sub.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, k, 256));
+}
+/* PIN e gesto sono corti: si combinano con una chiave non esportabile del dispositivo */
+async function derivaCorto(segreto, salt, iter) {
+  return aes(new Uint8Array(await sub.sign('HMAC', await leggiMeta('chiaveDispositivo'), await derivaBit(segreto, salt, iter))));
+}
+async function chiudiConPwd(raw, pwd) { const salt = caso(16); return { salt, iter: ITER, ...await cifra(await aes(await derivaBit(pwd, salt, ITER)), raw, 'pwd') }; }
+async function apriConPwd(w, pwd) {
+  const k = await aes(await derivaBit(pwd, w.salt, w.iter));
+  try { return await decifra(k, w, 'pwd'); } catch { throw new Avviso('Password non corretta.'); }
+}
+
+/* ---------- Accesso ---------- */
+let accesso, app, chiave = null;   // chiave: solo in memoria, mentre l'app è sbloccata
+const NOMI = { bio: 'Impronta o volto', pin: 'PIN numerico', gesto: 'Gesto', pwd: 'Password' };
+const salvaAccesso = () => scriviMeta('accesso', accesso);
+const bioPossibile = async () => { try { return !!window.PublicKeyCredential && location.protocol !== 'file:' && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch { return false; } };
+
+async function attivaCorto(tipo, segreto, raw) {
+  const salt = caso(16);
+  accesso[tipo] = { salt, iter: ITER, ...await cifra(await derivaCorto(segreto, salt, ITER), raw, tipo) };
+  accesso.preferito = tipo; await salvaAccesso();
+}
+async function chiaveBio(credId, salt, transports) {
+  const c = await navigator.credentials.get({ publicKey: { challenge: caso(32), rpId: location.hostname, userVerification: 'required', timeout: 60000,
+    allowCredentials: [{ type: 'public-key', id: credId, transports }], extensions: { prf: { eval: { first: salt } } } } });
+  const r = c.getClientExtensionResults().prf?.results?.first;
+  if (!r) throw new Avviso('Questo dispositivo non permette di proteggere i dati con l\u2019impronta. Usa il PIN o il gesto.');
+  const base = await sub.importKey('raw', r, 'HKDF', false, ['deriveKey']);
+  return sub.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: enc.encode('rosa-dei-venti') }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function attivaBio(raw) {
+  const salt = caso(32), nome = 'Gestionale \u2013 ' + app.nome;
+  const c = await navigator.credentials.create({ publicKey: { challenge: caso(32), rp: { name: 'La Rosa dei Venti', id: location.hostname },
+    user: { id: caso(16), name: nome, displayName: nome }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+    authenticatorSelection: { authenticatorAttachment: 'platform', residentKey: 'required', userVerification: 'required' }, timeout: 60000, extensions: { prf: {} } } });
+  const credId = new Uint8Array(c.rawId), tr = ['internal'];
+  const k = await chiaveBio(credId, salt, tr); // seconda conferma: prova che funziona davvero
+  accesso.bio = { credId, salt, transports: tr, ...await cifra(k, raw, 'bio') };
+  accesso.preferito = 'bio'; await salvaAccesso();
+}
+async function apriBio() { const b = accesso.bio; return decifra(await chiaveBio(b.credId, b.salt, b.transports), b, 'bio'); }
+async function apriCorto(tipo, segreto) {
+  accesso = await leggiMeta('accesso');
+  if (accesso.errori >= MAX_ERRORI) throw new Avviso('Troppi tentativi sbagliati: entra con la password.');
+  accesso.errori++; await salvaAccesso(); // contato prima, così chiudere l'app non azzera
+  const w = accesso[tipo], k = await derivaCorto(segreto, w.salt, w.iter);
+  let raw; try { raw = await decifra(k, w, tipo); } catch {
+    const r = MAX_ERRORI - accesso.errori, n = tipo === 'pin' ? 'PIN' : 'Gesto';
+    throw new Avviso(r > 0 ? `${n} non corretto. ${r === 1 ? 'Resta 1 tentativo' : `Restano ${r} tentativi`}.` : `${n} non corretto. Ora serve la password.`);
+  }
+  accesso.errori = 0; await salvaAccesso(); return raw;
+}
+
+/* ---------- Dati ----------
+   Ogni scheda: { id, tipo, creato, agg, dev, v:{campi}, t:{campo: quando} } oppure { ..., eliminato }.
+   Le date per singolo campo permettono di unire due dispositivi senza perdere modifiche. */
+let dati = new Map(), orologio = 0, illeggibili = 0;
+const canale = 'BroadcastChannel' in window ? new BroadcastChannel('rosa-dei-venti') : null;
+const adesso = () => orologio = Math.max(Date.now(), orologio + 1);
+const blocca1 = async (r, k = chiave) => ({ id: r.id, ...await cifra(k, enc.encode(JSON.stringify(r)), r.id) });
+async function carica() {
+  const righe = await rq(db.transaction('dati').objectStore('dati').getAll()), k = chiave, nuovi = new Map(); let rotti = 0;
+  await Promise.all(righe.map(async r => { try { const x = JSON.parse(dec.decode(await decifra(k, r, r.id))); nuovi.set(x.id, x); } catch { rotti++; } }));
+  if (chiave !== k) return;
+  dati = nuovi; illeggibili = rotti;
+  for (const r of dati.values()) orologio = Math.max(orologio, r.agg);
+}
+async function scrivi(schede, sostituisci) {
+  const righe = await Promise.all(schede.map(r => blocca1(r)));
+  await transazione((m, d) => { if (sostituisci) d.clear(); righe.forEach(r => d.put(r)); });
+  if (sostituisci) dati = new Map();
+  for (const r of schede) { dati.set(r.id, r); orologio = Math.max(orologio, r.agg); }
+  canale?.postMessage('dati');
+}
+function aggiorna(r, valori) {
+  const ora = adesso(), n = r ? structuredClone(r) : { id: crypto.randomUUID(), creato: ora, v: {}, t: {} };
+  for (const k in valori) if (JSON.stringify(n.v[k]) !== JSON.stringify(valori[k])) { n.v[k] = valori[k]; n.t[k] = ora; }
+  n.agg = ora; n.dev = app.id; return n;
+}
+const lapide = r => ({ id: r.id, tipo: r.tipo, creato: r.creato, agg: adesso(), dev: app.id, eliminato: true });
+function unisci(a, b) {
+  if (a.eliminato || b.eliminato) return a.eliminato && (!b.eliminato || a.agg >= b.agg) ? a : b;
+  const n = { ...a, v: {}, t: {}, agg: Math.max(a.agg, b.agg), dev: a.agg >= b.agg ? a.dev : b.dev };
+  for (const k of new Set([...Object.keys(a.v), ...Object.keys(b.v)])) {
+    const ta = a.t[k] || 0, tb = b.t[k] || 0;
+    const w = ta > tb || (ta === tb && (JSON.stringify(a.v[k]) || '') >= (JSON.stringify(b.v[k]) || '')) ? a : b;
+    n.v[k] = w.v[k]; n.t[k] = w.t[k] || 0;
+  }
+  return n;
+}
+const uguali = (a, b) => !!a.eliminato === !!b.eliminato && (a.eliminato || JSON.stringify(ord(a.v)) === JSON.stringify(ord(b.v)));
+const ord = o => Object.fromEntries(Object.entries(o).sort(([x], [y]) => x < y ? -1 : 1));
+const nomeDi = r => `${r.v.cognome || ''} ${r.v.nome || ''}`.trim();
+const vivi = (tipo, stato) => [...dati.values()].filter(r => !r.eliminato && r.tipo === tipo && (!stato || (r.v.stato || 'attivo') === stato)).sort((a, b) => nomeDi(a).localeCompare(nomeDi(b), 'it'));
+
+/* ---------- Definizione delle schede ---------- */
+const RELAZIONI = ['Madre', 'Padre', 'Tutore / amministratore di sostegno', 'Fratello / sorella', 'Nonno / nonna', 'Assistente sociale', 'Altro'];
+const COMUNI = [
+  ['cognome', 'Cognome', { obbl: true, ac: 'off' }], ['nome', 'Nome', { obbl: true, ac: 'off' }],
+  ['nascita', 'Data di nascita', { t: 'date' }], ['cf', 'Codice fiscale', { max: 16, maiusc: true }],
+  ['telefono', 'Telefono', { t: 'tel' }], ['email', 'Email', { t: 'email' }],
+  ['indirizzo', 'Indirizzo', { largo: true }]];
+const EMERGENZA = ['Contatto di emergenza', [['emerNome', 'Chi chiamare'], ['emerTel', 'Telefono di emergenza', { t: 'tel' }]]];
+const TIPI = {
+  ragazzo: { via: 'ragazzi', molti: 'Ragazzi', aggiungi: 'Aggiungi ragazzo', nuovo: 'Nuovo ragazzo', sezioni: [
+    ['Dati personali', [...COMUNI, ['ricevemail', 'Riceve direttamente le mail sugli incontri', { t: 'spunta', largo: true }], ['ingresso', 'Frequenta dal', { t: 'date' }]]],
+    ['Genitori e referenti', 'referenti'],
+    ['Cose importanti da sapere', [['importante', 'Allergie, farmaci, attenzioni', { t: 'area', largo: true, aiuto: 'Appare in evidenza in cima alla scheda. Scrivi solo quello che serve davvero durante le attività.' }], ['note', 'Altre note', { t: 'area', largo: true }]]]] },
+  educatore: { via: 'educatori', molti: 'Educatori', aggiungi: 'Aggiungi educatore', nuovo: 'Nuovo educatore', sezioni: [
+    ['Dati personali', COMUNI],
+    ['Collaborazione', [['rapporto', 'Tipo di rapporto', { t: 'scelta', voci: ['Dipendente', 'Collaborazione', 'Prestazione occasionale', 'Partita IVA', 'Altro'] }], ['piva', 'Partita IVA', { max: 11 }], ['ingresso', 'Collabora dal', { t: 'date' }], ['competenze', 'Competenze', { largo: true, aiuto: 'Separale con una virgola, per esempio: LIS, musica, patente B' }], ['disponibilita', 'Disponibilità', { t: 'area', largo: true }]]],
+    EMERGENZA, ['Note', [['note', 'Note', { t: 'area', largo: true }]]]] },
+  volontario: { via: 'volontari', molti: 'Volontari', aggiungi: 'Aggiungi volontario', nuovo: 'Nuovo volontario', sezioni: [
+    ['Dati personali', COMUNI],
+    ['Volontariato', [['ingresso', 'Volontario dal', { t: 'date' }], ['registro', 'Iscritto nel registro volontari dal', { t: 'date' }], ['competenze', 'Competenze', { largo: true, aiuto: 'Separale con una virgola, per esempio: cucina, patente B' }], ['disponibilita', 'Disponibilità', { t: 'area', largo: true }]]],
+    EMERGENZA, ['Note', [['note', 'Note', { t: 'area', largo: true }]]]] }
+};
+const perVia = v => Object.keys(TIPI).find(t => TIPI[t].via === v);
+const dataIt = d => d ? new Date(d.length === 10 ? d + 'T12:00' : d).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const quando = ms => new Date(ms).toLocaleString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const oggi = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function eta(d) { if (!d) return null; const [a, m, g] = d.split('-').map(Number), o = new Date(); return o.getFullYear() - a - (o.getMonth() + 1 < m || (o.getMonth() + 1 === m && o.getDate() < g) ? 1 : 0); }
+const emailOk = e => /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(e);
+const piatto = t => (t || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const sigla = (r, t) => h('span.sigla.' + t, { 'aria-hidden': 'true' }, ((r.v.nome || '')[0] || '') + ((r.v.cognome || '')[0] || ''));
+const competenze = r => (r.v.competenze || '').split(',').map(x => x.trim()).filter(Boolean);
+function mancanze(r) {
+  const m = [], v = r.v;
+  if (r.tipo === 'ragazzo') {
+    if (!(v.ricevemail && v.email) && !(v.referenti || []).some(x => x.mail && x.email)) m.push('Nessuna mail per gli avvisi');
+    if (!(v.referenti || []).some(x => x.emergenza && x.telefono)) m.push('Manca contatto di emergenza');
+  } else {
+    if (!v.email) m.push('Manca la mail');
+    if (!v.emerTel) m.push('Manca contatto di emergenza');
+    if (r.tipo === 'volontario' && !v.registro) m.push('Manca data registro volontari');
+  }
+  return m;
+}
+const telLink = t => h('a', { href: 'tel:' + t.replace(/[^\d+]/g, '') }, t);
+const mailLink = m => h('a', { href: 'mailto:' + encodeURIComponent(m).replace('%40', '@') }, m);
+
+/* ---------- Guscio e navigazione ---------- */
+const VOCI = [['inizio', 'Inizio'], ['ragazzi', 'Ragazzi'], ['educatori', 'Educatori'], ['volontari', 'Volontari'], ['backup', 'Backup'], ['impostazioni', 'Impostazioni']];
+let modulo1 = null; // scheda in modifica: { via, sporco(), valori(), salva() }
+const via = () => location.hash.replace(/^#\/?/, '') || 'inizio';
+const vai = v => { if (via() === v) disegna(); else location.hash = '#/' + v; };
+function guscio(attiva, ...contenuto) {
+  const altro = ['backup', 'impostazioni', 'altro'].includes(attiva);
+  const nav = h('nav.lato', { 'aria-label': 'Menu principale' }, h('div.marchio', {}, logo(), h('span', {}, 'La Rosa dei Venti')),
+    VOCI.map(([v, n], i) => h('a.voce' + (i > 3 ? '.solo-pc' : ''), { href: '#/' + v, 'aria-current': attiva === v && 'page' }, icona(v), n)),
+    h('a.voce.solo-tel', { href: '#/altro', 'aria-current': altro && 'page' }, icona('impostazioni'), 'Altro'),
+    h('button.voce.spinta.solo-pc', { onclick: () => blocca() }, icona('blocca'), 'Blocca'));
+  $('#app').replaceChildren(h('div.guscio', {}, nav, h('main', {}, contenuto)));
+}
+const titolo = t => h('h1', { tabindex: '-1' }, t);
+function disegna(fuoco) {
+  if (!chiave) return;
+  modulo1 = null;
+  const [a, b, c] = via().split('/'), tipo = perVia(a);
+  if (tipo && b === 'nuovo') vistaModulo(tipo, null);
+  else if (tipo && b) { const r = dati.get(b); if (!r || r.eliminato || r.tipo !== tipo) return vai(a); c === 'modifica' ? vistaModulo(tipo, r) : vistaScheda(r); }
+  else if (tipo) vistaElenco(tipo);
+  else ({ backup: vistaBackup, impostazioni: vistaImpostazioni, altro: vistaAltro }[a] || vistaInizio)();
+  document.title = ($('h1')?.textContent || 'Gestionale') + ' \u2013 La Rosa dei Venti';
+  if (fuoco) { scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); }
+}
+let ignora = false;
+addEventListener('hashchange', async () => {
+  if (ignora) { ignora = false; return; }
+  if (!chiave) return;
+  if (modulo1?.sporco()) {
+    const meta = via(), m = modulo1;
+    if (meta === m.via) return;
+    ignora = true; location.hash = '#/' + m.via;
+    const x = await chiedi('Vuoi salvare le modifiche?', 'Hai modificato questa scheda e non l\u2019hai ancora salvata.', [['Continua a modificare', null], ['Non salvare', 'no', 'pericolo'], ['Salva', 'si', 'primo']]);
+    if (x === 'si') { if (await m.salva(true)) vai(meta); }
+    if (x === 'no') { await scartaBozza(); modulo1 = null; vai(meta); }
+    return;
+  }
+  disegna(true);
+});
+
+/* ---------- Viste ---------- */
+async function vistaInizio() {
+  const tutti = Object.keys(TIPI).flatMap(t => vivi(t, 'attivo')), incompleti = tutti.map(r => [r, mancanze(r)]).filter(x => x[1].length);
+  const posto = h('div');
+  guscio('inizio', h('div.testata', {}, titolo('Inizio'), h('span.tenue', {}, new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }))),
+    illeggibili > 0 && h('div.foglio.attenzione', { role: 'alert' }, h('h2', {}, `${illeggibili} schede non si aprono`), h('p', {}, 'Non le ho toccate. Ripristina l\u2019ultimo backup dalla pagina Backup.')),
+    posto,
+    h('div.conti', {}, Object.entries(TIPI).map(([t, d]) => h('a.conto.' + t, { href: '#/' + d.via }, h('b', {}, String(vivi(t, 'attivo').length)), d.molti + ' attivi'))),
+    !tutti.length ? h('section.foglio.vuoto', {}, h('h2', {}, 'Il gestionale è vuoto'), h('p.tenue', {}, 'Comincia dai ragazzi, oppure carica qualche scheda inventata per provare.'),
+      h('div.azioni', {}, h('a.btn.primo', { href: '#/ragazzi/nuovo' }, 'Aggiungi ragazzo'), h('button.btn', { onclick: caricaEsempi }, 'Carica dati di esempio')))
+      : h('section.foglio', {}, h('h2', {}, incompleti.length ? `Schede da completare (${incompleti.length})` : 'Schede complete'),
+        incompleti.length ? h('ul.righe', {}, incompleti.slice(0, 12).map(([r, m]) => h('li', {}, h('div', {}, h('a', { href: `#/${TIPI[r.tipo].via}/${r.id}` }, nomeDi(r)), ' ', h('span.tenue.piccolo', {}, TIPI[r.tipo].molti)), h('div.tags', {}, m.map(x => h('span.tag.manca', {}, x)))))) : h('p.tenue', {}, 'Tutte le persone attive hanno mail e contatto di emergenza.'),
+        incompleti.length > 12 && h('p.tenue', {}, `E altre ${incompleti.length - 12}.`)));
+  const st = await statoBackup();
+  if (st.serve) posto.append(h('div.foglio.attenzione', {}, h('h2', {}, st.mai ? 'Non hai ancora fatto un backup' : 'È ora di fare un backup'), h('p', {}, st.testo), h('div.azioni', {}, h('a.btn.primo', { href: '#/backup' }, 'Vai al backup'))));
+}
+const filtro = { q: '', stato: 'attivo', tipo: '' };
+function vistaElenco(tipo) {
+  const d = TIPI[tipo];
+  if (filtro.tipo !== tipo) Object.assign(filtro, { q: '', stato: 'attivo', tipo });
+  const corpo = h('div', { 'aria-live': 'polite' }), seg = h('div.seg', { role: 'group', 'aria-label': 'Mostra' });
+  const cerca = h('input', { type: 'search', placeholder: tipo === 'ragazzo' ? 'Cerca per nome o genitore' : 'Cerca per nome o competenza', 'aria-label': 'Cerca', value: filtro.q, oninput: () => { filtro.q = cerca.value; riempi(); } });
+  const riempi = () => {
+    seg.replaceChildren(...[['attivo', 'Attivi'], ['archiviato', 'Archivio']].map(([v, n]) => h('button', { 'aria-pressed': String(filtro.stato === v), onclick: () => { filtro.stato = v; riempi(); } }, `${n} (${vivi(tipo, v).length})`)));
+    const p = piatto(filtro.q).split(/\s+/).filter(Boolean), base = vivi(tipo, filtro.stato);
+    const righe = base.filter(r => { const t = piatto([r.v.nome, r.v.cognome, r.v.competenze, ...(r.v.referenti || []).map(x => x.nome)].join(' ')); return p.every(x => t.includes(x)); });
+    corpo.replaceChildren(righe.length ? h('ul.elenco', {}, righe.map(r => riga(r, tipo))) :
+      h('div.foglio.vuoto', {}, h('p', {}, base.length ? 'Nessun nome corrisponde alla ricerca.' : filtro.stato === 'archiviato' ? 'L\u2019archivio è vuoto. Qui trovi chi non frequenta più.' : 'Non c\u2019è ancora nessuno.'),
+        !base.length && filtro.stato === 'attivo' && h('div.azioni', {}, h('a.btn.primo', { href: `#/${d.via}/nuovo` }, d.aggiungi))));
+  };
+  riempi();
+  guscio(d.via, h('div.testata', {}, titolo(d.molti), h('a.btn.primo', { href: `#/${d.via}/nuovo` }, d.aggiungi)), h('div.filtri', {}, cerca, seg), corpo);
+}
+function riga(r, tipo) {
+  const a = eta(r.v.nascita), refs = r.v.referenti || [], ref = refs.find(x => x.mail) || refs[0], m = (r.v.stato || 'attivo') === 'attivo' ? mancanze(r) : [];
+  const sotto = tipo === 'ragazzo' ? (ref ? [ref.nome, ref.telefono].filter(Boolean).join(', ') : 'Nessun referente') : ([r.v.telefono, competenze(r).join(', ')].filter(Boolean).join(' \u00b7 ') || 'Nessun recapito');
+  return h('li', {}, h('a', { href: `#/${TIPI[tipo].via}/${r.id}` }, sigla(r, tipo), h('div', {}, h('strong', {}, nomeDi(r)), a !== null && h('span.tenue.piccolo', {}, `${a} anni`)), h('span.tenue', {}, sotto), h('div.tags', {}, m.map(x => h('span.tag.manca', {}, x)))));
+}
+function vistaScheda(r) {
+  const d = TIPI[r.tipo], v = r.v, arch = v.stato === 'archiviato', a = eta(v.nascita);
+  const mostraV = (k, o = {}) => k === 'ricevemail' ? (v[k] ? 'Sì' : '') : o.t === 'date' ? dataIt(v[k]) : o.t === 'tel' && v[k] ? telLink(v[k]) : o.t === 'email' && v[k] ? mailLink(v[k]) : v[k];
+  const sez = d.sezioni.map(([nome, campi]) => {
+    if (campi === 'referenti') return h('section.foglio', {}, h('h2', {}, nome), (v.referenti || []).length ? v.referenti.map(x => h('div.ref', {},
+      h('div', {}, h('strong', {}, x.nome), x.relazione && h('span.tenue', {}, ' ' + x.relazione), h('div', {}, x.telefono && telLink(x.telefono), x.telefono && x.email && ' \u00b7 ', x.email && mailLink(x.email)), x.note && h('p.tenue.piccolo.pre', {}, x.note)),
+      h('div.tags', {}, x.mail && h('span.tag', {}, 'Riceve le mail'), x.emergenza && h('span.tag', {}, 'Emergenza')))) : h('p.tenue', {}, 'Nessun referente inserito.'));
+    const pieni = campi.filter(([k, , o]) => v[k] && !['cognome', 'nome', 'importante'].includes(k)).map(([k, n, o]) => h('div' + (o?.largo && k !== 'ricevemail' ? '.largo' : ''), {}, h('dt', {}, n), h('dd', {}, mostraV(k, o))));
+    return pieni.length ? h('section.foglio', {}, h('h2', {}, nome), h('dl', {}, pieni)) : null;
+  });
+  const manca = arch ? [] : mancanze(r);
+  guscio(d.via, h('a.indietro', { href: '#/' + d.via }, '\u2039 ' + d.molti),
+    h('div.testata', {}, h('div.persona', {}, sigla(r, r.tipo), h('div', {}, titolo(`${v.nome} ${v.cognome}`), h('div.tags', {}, a !== null && h('span.tenue', {}, `${a} anni`), r.tipo !== 'ragazzo' && h('span.tag.' + r.tipo, {}, r.tipo === 'educatore' ? 'Educatore' : 'Volontario'), arch && h('span.tag', {}, 'Archiviato'), v.esempio && h('span.tag', {}, 'Esempio'), manca.map(x => h('span.tag.manca', {}, x))))),
+      h('div.azioni', {}, h('a.btn.primo', { href: `#/${d.via}/${r.id}/modifica` }, 'Modifica'), arch ? h('button.btn', { onclick: () => riattiva(r) }, 'Riattiva') : h('button.btn', { onclick: () => archivia(r) }, 'Archivia'))),
+    arch && h('div.avviso', {}, `In archivio dal ${dataIt(v.archiviatoIl)}.${v.motivo ? ' ' + v.motivo : ''}`),
+    v.importante && h('section.foglio.attenzione', {}, h('h2', {}, 'Cose importanti da sapere'), h('p.pre', {}, v.importante)),
+    sez, h('p.tenue.piccolo', {}, `Ultima modifica: ${quando(r.agg)}`),
+    arch && h('div.azioni', { style: 'margin-top:16px' }, h('button.btn.pericolo', { onclick: () => elimina(r) }, 'Elimina definitivamente')));
+}
+async function salvaStato(r, val, testo) { try { await scrivi([aggiorna(dati.get(r.id), val)]); disegna(); toast(testo); } catch (x) { toast(messaggio(x)); } }
+async function archivia(r) {
+  const data = h('input', { type: 'date', value: oggi() }), motivo = h('input', { type: 'text' });
+  const x = await modulo(`Archiviare ${r.v.nome} ${r.v.cognome}?`, [h('p', {}, 'Non comparirà più tra gli attivi. La scheda resta in archivio e puoi riattivarla quando vuoi.'), h('div.pila', {}, campo('Dal giorno', data), campo('Motivo (facoltativo)', motivo))], 'Archivia', () => { if (!data.value) throw new Avviso('Inserisci la data.'); return { stato: 'archiviato', archiviatoIl: data.value, motivo: motivo.value.trim() }; });
+  if (x && chiave) await salvaStato(r, x, 'Scheda archiviata.');
+}
+const riattiva = r => salvaStato(r, { stato: 'attivo', archiviatoIl: '', motivo: '' }, 'Scheda riattivata.');
+async function elimina(r) {
+  if (!await chiedi(`Eliminare ${r.v.nome} ${r.v.cognome}?`, 'I dati spariscono da questo dispositivo e, alla prossima unione dei backup, anche dagli altri. Restano nei file di backup già salvati. Non si può annullare.', [['Annulla', null], ['Elimina', true, 'pericolo']], 'ELIMINA') || !chiave) return;
+  try { await scrivi([lapide(r)]); vai(TIPI[r.tipo].via); toast('Scheda eliminata.'); } catch (x) { toast(messaggio(x)); }
+}
+
+/* ---------- Modulo di inserimento, con bozza automatica ---------- */
+let bozza = null, timerBozza;
+async function scriviBozza() { clearTimeout(timerBozza); if (!chiave || !modulo1?.sporco()) return; await scriviMeta('bozza', await cifra(chiave, enc.encode(JSON.stringify({ via: modulo1.via, v: modulo1.valori() })), 'bozza')); }
+async function scartaBozza() { clearTimeout(timerBozza); bozza = null; await scriviMeta('bozza', undefined); }
+function vistaModulo(tipo, r) {
+  const d = TIPI[tipo], qui = via(), iniziale = {};
+  for (const [, c] of d.sezioni) if (c === 'referenti') iniziale.referenti = structuredClone(r?.v.referenti || []); else for (const [k, , o] of c) iniziale[k] = r?.v[k] ?? (o?.t === 'spunta' ? false : '');
+  const recuperata = bozza?.via === qui, v = structuredClone(recuperata ? { ...iniziale, ...bozza.v } : iniziale);
+  if (!r && tipo === 'ragazzo' && !v.referenti.length) { const x = { id: crypto.randomUUID(), nome: '', relazione: '', telefono: '', email: '', mail: true, emergenza: true, note: '' }; v.referenti.push(x); iniziale.referenti.push(structuredClone(x)); }
+  bozza = null;
+  const prima = JSON.stringify(iniziale), indietro = r ? `${d.via}/${r.id}` : d.via, errori = h('p.errore', { role: 'alert' });
+  const cambiato = () => { errori.textContent = ''; clearTimeout(timerBozza); timerBozza = setTimeout(() => scriviBozza().catch(console.error), 700); };
+  const inp = (o, ogg, k) => {
+    o ||= {}; const val = ogg[k] ?? '', su = e => { ogg[k] = o.maiusc ? e.target.value.toUpperCase() : e.target.value; e.target.removeAttribute('aria-invalid'); cambiato(); };
+    if (o.t === 'area') return h('textarea', { oninput: su, value: val });
+    if (o.t === 'scelta') return h('select', { onchange: su }, h('option', { value: '' }, 'Non indicato'), o.voci.map(x => h('option', { value: x, selected: x === val }, x)));
+    return h('input', { type: o.t || 'text', value: val, oninput: su, maxlength: o.max, autocomplete: 'off', max: o.t === 'date' ? '2100-12-31' : null, 'aria-required': o.obbl && 'true', 'data-k': k });
+  };
+  const spunta = (ogg, k, testo) => h('label.spunta', {}, h('input', { type: 'checkbox', checked: !!ogg[k], onchange: e => { ogg[k] = e.target.checked; cambiato(); } }), h('span', {}, testo));
+  const refs = h('div');
+  const disRefs = () => refs.replaceChildren(...v.referenti.map((x, i) => h('fieldset', {}, h('legend', {}, x.nome || `Referente ${i + 1}`), h('div.griglia', {},
+    campo('Nome e cognome', inp({}, x, 'nome')), campo('Relazione', inp({ t: 'scelta', voci: RELAZIONI }, x, 'relazione')), campo('Telefono', inp({ t: 'tel' }, x, 'telefono')), campo('Email', inp({ t: 'email' }, x, 'email')),
+    h('div.largo', {}, spunta(x, 'mail', 'Riceve le mail sugli incontri'), spunta(x, 'emergenza', 'Contatto di emergenza')), campo('Note', inp({}, x, 'note'), null, true),
+    h('div.largo', {}, h('button.btn.nudo.pericolo', { type: 'button', onclick: () => { v.referenti.splice(i, 1); disRefs(); cambiato(); } }, 'Togli questo referente'))))),
+    h('button.btn', { type: 'button', onclick: () => { v.referenti.push({ id: crypto.randomUUID(), nome: '', relazione: '', telefono: '', email: '', mail: true, emergenza: false, note: '' }); disRefs(); [...refs.querySelectorAll('fieldset')].at(-1).querySelector('input').focus(); } }, 'Aggiungi referente'));
+  const salva = async (resta) => {
+    const f = $('main form'), male = [];
+    for (const c of f.querySelectorAll('input[type=email]')) if (c.value.trim() && !emailOk(c.value.trim())) male.push([c, 'Controlla l\u2019indirizzo email: sembra incompleto.']);
+    for (const k of ['nome', 'cognome']) if (!v[k].trim()) male.unshift([f.querySelector(`[data-k=${k}]`), 'Nome e cognome sono obbligatori.']);
+    const pieno = x => ['nome', 'telefono', 'email', 'note'].some(k => x[k]?.trim());
+    v.referenti?.forEach((x, i) => { if (pieno(x) && !x.nome.trim()) male.push([refs.querySelectorAll('fieldset')[i].querySelector('input'), 'Scrivi il nome del referente.']); });
+    if (male.length) { male.forEach(([c]) => c.setAttribute('aria-invalid', 'true')); errori.textContent = [...new Set(male.map(x => x[1]))].join(' '); male[0][0].focus(); return false; }
+    const val = {};
+    for (const k in v) val[k] = k === 'referenti' ? v.referenti.filter(pieno).map(x => Object.fromEntries(Object.entries(x).map(([a, b]) => [a, typeof b === 'string' ? b.trim() : b]))) : typeof v[k] === 'string' ? v[k].trim() : v[k];
+    const doppio = !r && vivi(tipo).find(x => piatto(nomeDi(x)) === piatto(`${val.cognome} ${val.nome}`));
+    if (doppio && !await chiedi('Questa persona c\u2019è già', `${nomeDi(doppio)} è già ${doppio.v.stato === 'archiviato' ? 'in archivio' : 'tra gli attivi'}. Vuoi creare un\u2019altra scheda con lo stesso nome?`, [['Torna indietro', null], ['Crea lo stesso', true, 'primo']])) return false;
+    if (!chiave) return false;
+    try {
+      let n = aggiorna(r && dati.get(r.id), r ? val : { stato: 'attivo', ...val }); n.tipo = tipo;
+      await scrivi([n]); await scartaBozza(); modulo1 = null; toast('Scheda salvata.');
+      if (!resta) location.replace(`#/${d.via}/${n.id}`);
+      return true;
+    } catch (x) { errori.textContent = messaggio(x); return false; }
+  };
+  disRefs();
+  const sez = d.sezioni.map(([nome, campi]) => h('section.foglio', {}, h('h2', {}, nome), campi === 'referenti' ? refs : h('div.griglia', {}, campi.map(([k, n, o]) => o?.t === 'spunta' ? h('div.largo', {}, spunta(v, k, n)) : campo(n + (o?.obbl ? ' *' : ''), inp(o, v, k), o?.aiuto, o?.largo)))));
+  const annulla = async () => { if (modulo1?.sporco() && !await chiedi('Scartare le modifiche?', 'Quello che hai scritto qui andrà perso.', [['Continua a modificare', null], ['Scarta', true, 'pericolo']])) return; await scartaBozza(); modulo1 = null; vai(indietro); };
+  guscio(d.via, h('div.testata', {}, titolo(r ? `Modifica ${r.v.nome} ${r.v.cognome}` : d.nuovo)),
+    recuperata && h('div.avviso', { role: 'status' }, 'Ho recuperato le modifiche che non avevi salvato.'),
+    h('form', { novalidate: true, onsubmit: async e => { e.preventDefault(); const b = $('.salva .primo'); b.disabled = true; await salva(); b.disabled = false; } }, sez, errori, h('div.salva', {}, h('button.btn.primo', { type: 'submit' }, 'Salva'), h('button.btn', { type: 'button', onclick: annulla }, 'Annulla'))));
+  modulo1 = { via: qui, sporco: () => JSON.stringify(v) !== prima, valori: () => v, salva };
+}
+
+/* ---------- Backup ---------- */
+async function statoBackup() {
+  const u = await leggiMeta('ultimoBackup'), nuovi = [...dati.values()].filter(r => r.agg > (u?.fino || 0)).length, giorni = u ? Math.floor((Date.now() - u.il) / 864e5) : null;
+  return { u, nuovi, mai: !u, serve: nuovi > 0 && (!u || giorni >= 7), testo: !u ? 'Se questo dispositivo si rompe o si perde, senza backup i dati non si recuperano.' : `L\u2019ultimo è del ${quando(u.il)}. Da allora ${nuovi === 1 ? 'è cambiata 1 scheda' : `sono cambiate ${nuovi} schede`}.` };
+}
+async function creaBackup() {
+  const w = accesso.pwd, c = await cifra(chiave, enc.encode(JSON.stringify([...dati.values()])), 'backup');
+  const testo = JSON.stringify({ formato: FORMATO, versione: 1, creato: new Date().toISOString(), avviso: 'File cifrato: si apre solo dal gestionale, con la password in uso quando è stato creato.', chiave: { salt: b64(w.salt), iter: w.iter, iv: b64(w.iv), ct: b64(w.ct) }, dati: { iv: b64(c.iv), ct: b64(c.ct) } });
+  return new File([testo], `rosa-dei-venti_${oggi()}_${new Date().toTimeString().slice(0, 5).replace(':', '')}.json`, { type: 'application/json' });
+}
+async function apriBackup(file, pwd) {
+  let j; try { j = JSON.parse(await file.text()); if (j.formato !== FORMATO) throw 0; } catch { throw new Avviso('Questo file non è un backup del gestionale.'); }
+  if (j.versione > 1) throw new Avviso('Il backup viene da una versione più recente: aggiorna prima l\u2019app su questo dispositivo.');
+  let w; try { w = { salt: da64(j.chiave.salt), iter: Math.min(+j.chiave.iter, 5e6), iv: da64(j.chiave.iv), ct: da64(j.chiave.ct) }; } catch { throw new Avviso('Il file di backup è rovinato.'); }
+  const raw = await apriConPwd(w, pwd).catch(() => { throw new Avviso('Password non corretta per questo backup. Serve quella in uso quando è stato creato.'); });
+  try {
+    const schede = JSON.parse(dec.decode(await decifra(await aes(raw), { iv: da64(j.dati.iv), ct: da64(j.dati.ct) }, 'backup')));
+    if (!Array.isArray(schede) || schede.some(r => !r.id || !r.agg || (!r.eliminato && (!TIPI[r.tipo] || !r.v || !r.t)))) throw 0;
+    return { schede, raw, w, creato: j.creato };
+  } catch { throw new Avviso('Il file di backup è rovinato: non ho cambiato nulla.'); }
+}
+async function vistaBackup() {
+  const st = await statoBackup(); if (!chiave || via() !== 'backup') return;
+  const segna = async fino => { await scriviMeta('ultimoBackup', { il: Date.now(), fino }); };
+  const scarica = async () => {
+    try {
+      const fino = orologio, f = await creaBackup(), u = URL.createObjectURL(f), a = h('a', { href: u, download: f.name });
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+      await segna(fino); await vistaBackup(); toast('Backup creato: controlla che il file sia nei download.');
+    } catch (x) { toast(messaggio(x)); }
+  };
+  const condividi = async () => { try { const fino = orologio, f = await creaBackup(); await navigator.share({ files: [f] }); await segna(fino); await vistaBackup(); toast('Backup condiviso.'); } catch (x) { if (x.name !== 'AbortError') toast('La condivisione non è riuscita: usa "Salva il backup".'); } };
+  let puo = false; try { puo = !!navigator.canShare?.({ files: [new File(['{}'], 'prova.json', { type: 'application/json' })] }); } catch { }
+  guscio('backup', h('div.testata', {}, titolo('Backup')),
+    h('section.foglio', {}, h('h2', {}, 'Salva una copia'), h('p', {}, st.u ? `Ultimo backup: ${quando(st.u.il)}. ${st.nuovi ? (st.nuovi === 1 ? '1 scheda cambiata da allora.' : `${st.nuovi} schede cambiate da allora.`) : 'Nessuna modifica da allora.'}` : 'Non hai ancora fatto un backup su questo dispositivo.'),
+      h('div.azioni', {}, h('button.btn.primo', { onclick: scarica }, 'Salva il backup'), puo && h('button.btn', { onclick: condividi }, 'Condividi')),
+      gridaPwd('Il backup si apre solo con la password')),
+    h('section.foglio', {}, h('h2', {}, 'Apri un backup'), h('p', {}, 'Serve per recuperare i dati o per portare qui le modifiche fatte su un altro dispositivo. Prima di cambiare qualcosa ti mostro cosa contiene.'), h('div.azioni', {}, h('button.btn', { onclick: importa }, 'Scegli il file'))));
+}
+const gridaPwd = t => h('div.grida', {}, h('strong', {}, t), h('p', {}, 'Se la perdi, nessuno può recuperare i dati: né tu, né chi ha creato l\u2019app. Scrivila su carta e tienila in un posto sicuro.'));
+function moduloFile(testoOk, fare) {
+  const file = h('input', { type: 'file', accept: '.json,application/json' }), pwd = campoPwd('off');
+  return modulo('Apri un backup', h('div.pila', {}, campo('File di backup', file), campo('Password del backup', pwd), mostra(pwd)), testoOk, async () => { if (!file.files[0]) throw new Avviso('Scegli il file.'); return fare(await apriBackup(file.files[0], pwd.value), pwd.value); });
+}
+async function importa() {
+  const b = await moduloFile('Apri', x => x); if (!b || !chiave) return;
+  const conta = { nuove: 0, aggiornate: 0, eliminate: 0 }, finali = [];
+  for (const r of b.schede) {
+    const q = dati.get(r.id), n = q ? unisci(q, r) : r;
+    if (!q) { if (!r.eliminato) conta.nuove++; finali.push(n); }
+    else if (!uguali(q, n)) { n.eliminato ? conta.eliminate++ : conta.aggiornate++; finali.push(n); }
+    else if (n.agg !== q.agg || JSON.stringify(ord(n.t || {})) !== JSON.stringify(ord(q.t || {}))) finali.push(n);
+  }
+  const quante = t => b.schede.filter(r => r.tipo === t && !r.eliminato).length;
+  const x = await chiedi('Cosa vuoi fare con questo backup?', [`Creato il ${quando(b.creato)}. Contiene ${quante('ragazzo')} ragazzi, ${quante('educatore')} educatori, ${quante('volontario')} volontari.`,
+    h('p', { style: 'margin-top:12px' }, h('strong', {}, 'Unisci: '), `${conta.nuove} schede nuove, ${conta.aggiornate} aggiornate, ${conta.eliminate} eliminate. Per ogni informazione resta la modifica più recente.`),
+    h('p', { style: 'margin-top:12px' }, h('strong', {}, 'Sostituisci tutto: '), 'cancella quello che c\u2019è qui e tiene solo il contenuto del file.')],
+    [['Annulla', null], ['Sostituisci tutto', 'sost', 'pericolo'], ['Unisci', 'unisci', 'primo']]);
+  if (!x || !chiave) return;
+  if (x === 'sost' && (!await chiedi('Sostituire tutti i dati?', 'Le schede e le modifiche che non sono nel file andranno perse.', [['Annulla', null], ['Sostituisci', true, 'pericolo']], 'SOSTITUISCI') || !chiave)) return;
+  try { await scrivi(x === 'sost' ? b.schede : finali, x === 'sost'); if (x === 'sost') illeggibili = 0; vai('inizio'); toast(x === 'sost' ? 'Dati sostituiti.' : 'Dati uniti.'); } catch (e) { toast(messaggio(e)); }
+}
+
+/* ---------- Impostazioni ---------- */
+const vistaAltro = () => guscio('altro', titolo('Altro'), h('div.pila', {}, h('a.btn', { href: '#/backup' }, 'Backup'), h('a.btn', { href: '#/impostazioni' }, 'Impostazioni'), h('button.btn', { onclick: () => blocca() }, 'Blocca l\u2019app')));
+const rigaImp = (t, sotto, ...az) => h('li', {}, h('div', {}, h('strong', {}, t), h('div.tenue.piccolo', {}, sotto)), h('div.azioni', {}, az));
+async function vistaImpostazioni() {
+  const bioOk = await bioPossibile(), fisso = await navigator.storage?.persisted?.().catch(() => false); if (!chiave || via() !== 'impostazioni') return;
+  const togli = async t => { if (!await chiedi(`Togliere "${NOMI[t]}"?`, 'Potrai entrare con gli altri metodi attivi e con la password.', [['Annulla', null], ['Togli', true, 'pericolo']])) return; accesso[t] = null; if (accesso.preferito === t) accesso.preferito = ['bio', 'pin', 'gesto'].find(k => accesso[k]) || 'pwd'; await salvaAccesso(); disegna(); };
+  const metodo = (t, sotto, ok = true) => rigaImp(NOMI[t], accesso[t] ? 'Attivo su questo dispositivo.' : sotto, accesso[t] ? [h('button.btn', { onclick: () => attiva(t) }, 'Cambia'), h('button.btn.pericolo', { onclick: () => togli(t) }, 'Togli')] : h('button.btn', { disabled: !ok, onclick: () => attiva(t) }, 'Attiva'));
+  const pref = h('select', { onchange: async () => { accesso.preferito = pref.value; await salvaAccesso(); toast('Preferenza salvata.'); } }, Object.keys(NOMI).filter(k => accesso[k]).map(k => h('option', { value: k, selected: accesso.preferito === k }, NOMI[k])));
+  const tempo = h('select', { onchange: async () => { app.minuti = +tempo.value; await scriviMeta('app', app); toast('Preferenza salvata.'); } }, [1, 5, 15, 30].map(m => h('option', { value: String(m), selected: app.minuti === m }, m === 1 ? 'Dopo 1 minuto' : `Dopo ${m} minuti`)));
+  const nome = h('input', { type: 'text', value: app.nome, onchange: async () => { app.nome = nome.value.trim() || 'Questo dispositivo'; await scriviMeta('app', app); toast('Nome salvato.'); } });
+  const esempi = [...dati.values()].filter(r => !r.eliminato && r.v.esempio);
+  guscio('impostazioni', h('div.testata', {}, titolo('Impostazioni')),
+    h('section.foglio', {}, h('h2', {}, 'Come si entra nell\u2019app'), h('ul.righe', {},
+      metodo('bio', bioOk ? 'Usa il riconoscimento già attivo su questo dispositivo.' : location.protocol === 'file:' ? 'Disponibile quando l\u2019app è installata dall\u2019indirizzo web.' : 'Non disponibile su questo dispositivo.', bioOk),
+      metodo('pin', 'Da 6 a 12 cifre.'), metodo('gesto', 'Un disegno che unisce almeno 5 punti.'),
+      rigaImp('Password', 'Sempre attiva: serve come riserva e per aprire i backup.', h('button.btn', { onclick: cambiaPwd }, 'Cambia'))),
+      h('div.griglia', { style: 'margin-top:8px' }, campo('All\u2019apertura proponi', pref), campo('Blocca se non la uso', tempo))),
+    h('section.foglio', {}, h('h2', {}, 'Questo dispositivo'), h('div.griglia', {}, campo('Nome', nome)), h('ul.righe', { style: 'margin-top:16px' }, rigaInstalla(),
+      rigaImp('Conservazione dei dati', fisso ? 'Il browser si impegna a non cancellarli da solo.' : 'Il browser potrebbe cancellarli se manca spazio: installa l\u2019app e fai backup regolari.', !fisso && navigator.storage?.persist && h('button.btn', { onclick: async () => { const ok = await navigator.storage.persist(); disegna(); toast(ok ? 'Dati protetti.' : 'Il browser per ora non lo concede. Riprova dopo l\u2019installazione.'); } }, 'Proteggi')))),
+    h('section.foglio', {}, h('h2', {}, 'Dati'), h('ul.righe', {},
+      esempi.length ? rigaImp('Dati di esempio', `${esempi.length} schede inventate.`, h('button.btn', { onclick: async () => { try { await scrivi(esempi.map(lapide)); disegna(); toast('Dati di esempio tolti.'); } catch (x) { toast(messaggio(x)); } } }, 'Togli gli esempi')) : rigaImp('Dati di esempio', 'Schede inventate per provare l\u2019app.', h('button.btn', { onclick: caricaEsempi }, 'Carica')),
+      rigaImp('Svuota questo dispositivo', 'Cancella tutto da qui. I file di backup non vengono toccati.', h('button.btn.pericolo', { onclick: svuota }, 'Svuota')))),
+    h('p.tenue.piccolo', {}, `Versione ${VERSIONE}`));
+}
+const iPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const installata = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let invito = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); invito = e; if (via() === 'impostazioni') disegna(); });
+const installa = async () => { invito.prompt(); await invito.userChoice; invito = null; disegna(); };
+const rigaInstalla = () => rigaImp('Installazione', installata() ? 'L\u2019app è installata.' : location.protocol === 'file:' ? 'Stai usando il file di prova.' : iPhone ? 'In Safari tocca Condividi, poi "Aggiungi alla schermata Home".' : invito ? 'Aggiunge l\u2019app al dispositivo, con la sua icona.' : 'Dal menu del browser scegli "Installa app" o "Aggiungi a schermata Home".', invito && !installata() && h('button.btn', { onclick: installa }, 'Installa'));
+async function svuota() {
+  if (!await chiedi('Svuotare questo dispositivo?', 'Cancello tutte le schede e i metodi di accesso. Senza un backup e la sua password non si recupera nulla.', [['Annulla', null], ['Svuota', true, 'pericolo']], 'SVUOTA')) return;
+  chiave = null; modulo1 = null; dati = new Map(); await transazione((m, d) => { m.clear(); d.clear(); }); canale?.postMessage('svuotato'); location.hash = ''; location.reload();
+}
+async function cambiaPwd() {
+  const v = campoPwd(), a = campoPwd('new-password'), b = campoPwd('new-password'); let raw = null;
+  const x = await modulo('Cambia la password', h('div.pila', {}, campo('Password attuale', v), campo('Nuova password', a, 'Almeno 10 caratteri.'), campo('Ripeti la nuova password', b), mostra(v, a, b), gridaPwd('Non perdere la nuova password'), h('p', {}, 'I backup già salvati si aprono ancora con la password vecchia.')), 'Cambia password', async () => {
+    controllaPwd(a.value, b.value); raw ||= await apriConPwd(accesso.pwd, v.value);
+    accesso.pwd = await chiudiConPwd(raw, a.value); await salvaAccesso();
+  }, accesso.bio && ((_, err) => h('button.btn.nudo', { type: 'button', onclick: async e => { const t = e.target; try { raw = await apriBio(); v.disabled = true; v.value = ''; v.placeholder = 'Confermato con impronta o volto'; t.remove(); } catch (y) { err.textContent = messaggio(y); } } }, 'Non ricordo quella attuale: usa l\u2019impronta')));
+  if (x) toast('Password cambiata. Fai subito un nuovo backup.');
+}
+function controllaPwd(a, b) {
+  if (a.length < 10) throw new Avviso('Usa almeno 10 caratteri: tre o quattro parole a caso vanno benissimo.');
+  if (new Set(a).size < 5 || /^(\d+|password.*|larosadeiventi.*|rosadeiventi.*)$/i.test(a)) throw new Avviso('Questa password è troppo facile da indovinare.');
+  if (a !== b) throw new Avviso('Le due password non sono uguali.');
+}
+const PIN_FACILI = p => /^(\d)\1+$/.test(p) || '01234567890123'.includes(p) || '98765432109876'.includes(p);
+/* rawPronto: durante la prima configurazione la password è appena stata scelta */
+async function attiva(t, rawPronto) {
+  const pwd = campoPwd(), chiediPwd = rawPronto ? null : [campo('Password', pwd), mostra(pwd)];
+  const prendi = async () => rawPronto || apriConPwd(accesso.pwd, pwd.value);
+  let x;
+  if (t === 'bio') x = await modulo(NOMI.bio, h('div.pila', {}, h('p', {}, 'Il dispositivo ti chiederà conferma due volte. L\u2019impronta non esce mai dal dispositivo: l\u2019app non la vede.'), chiediPwd), 'Continua', async () => attivaBio(await prendi()));
+  if (t === 'pin') {
+    const op = { type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: 12 }, a = h('input', op), b = h('input', op);
+    x = await modulo(NOMI.pin, h('div.pila', {}, campo('Scegli il PIN', a, 'Da 6 a 12 cifre.'), campo('Ripeti il PIN', b), chiediPwd), 'Attiva PIN', async () => {
+      if (!/^\d{6,12}$/.test(a.value)) throw new Avviso('Il PIN deve avere da 6 a 12 cifre.');
+      if (PIN_FACILI(a.value)) throw new Avviso('PIN troppo facile: evita cifre uguali o in fila.');
+      if (a.value !== b.value) throw new Avviso('I due PIN non sono uguali.');
+      await attivaCorto('pin', a.value, await prendi());
+    });
+  }
+  if (t === 'gesto') {
+    let primo = '', secondo = ''; const testo = h('p', { role: 'status' }, 'Disegna il gesto unendo almeno 5 punti.');
+    const g = griglia(v => { if (v.length < 5) { testo.textContent = 'Troppo corto: unisci almeno 5 punti.'; return; } if (!primo) { primo = v; testo.textContent = 'Ora ripetilo per conferma.'; } else if (v === primo) { secondo = v; testo.textContent = 'Gesto confermato.'; } else { primo = secondo = ''; testo.textContent = 'I due gesti sono diversi. Ricomincia da capo.'; } });
+    x = await modulo(NOMI.gesto, h('div.pila', {}, testo, g, chiediPwd), 'Attiva gesto', async () => { if (!secondo) throw new Avviso('Disegna il gesto due volte uguale.'); await attivaCorto('gesto', secondo, await prendi()); });
+  }
+  if (x) { toast(`${NOMI[t]}: attivo.`); if (!rawPronto) disegna(); }
+  return x;
+}
+function griglia(finito) {
+  const P = [...Array(9)].map((_, i) => [50 + (i % 3) * 100, 50 + Math.floor(i / 3) * 100]), linea = s('polyline', { points: '' }), punti = P.map(([x, y]) => s('circle', { class: 'p', cx: x, cy: y, r: 13 }));
+  const g = s('svg', { class: 'gesto', viewBox: '0 0 300 300', role: 'img', 'aria-label': 'Griglia di nove punti per il gesto' }, linea, punti);
+  let seq = null;
+  const pos = e => { const r = g.getBoundingClientRect(); return [(e.clientX - r.left) * 300 / r.width, (e.clientY - r.top) * 300 / r.height]; };
+  const segui = e => {
+    if (!seq) return;
+    for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const [x, y] = pos(q); const i = P.findIndex(p => Math.hypot(p[0] - x, p[1] - y) < 36); if (i >= 0 && !seq.includes(i)) { seq.push(i); punti[i].classList.add('on'); } }
+    linea.setAttribute('points', [...seq.map(i => P[i]), pos(e)].map(p => p.join()).join(' '));
+  };
+  g.addEventListener('pointerdown', e => { e.preventDefault(); g.setPointerCapture(e.pointerId); seq = []; punti.forEach(p => p.classList.remove('on')); segui(e); });
+  g.addEventListener('pointermove', segui);
+  const fine = e => { if (!seq) return; const v = seq.join(''); seq = null; setTimeout(() => { linea.setAttribute('points', ''); punti.forEach(p => p.classList.remove('on')); }, 250); if (e.type === 'pointerup' && v.length) finito(v); };
+  g.addEventListener('pointerup', fine); g.addEventListener('pointercancel', fine);
+  return g;
+}
+
+/* ---------- Prima apertura ---------- */
+function porta(centro, ...c) { $('#app').replaceChildren(h('div.soglia', {}, h('main.porta' + (centro ? '.centro' : ''), { style: 'padding:28px' }, logo(), c))); $('h1')?.focus({ preventScroll: true }); }
+function benvenuto() {
+  if (iPhone && !installata() && location.protocol !== 'file:') return porta(true, titolo('Prima aggiungila alla schermata Home'), h('p', {}, 'In Safari tocca Condividi, poi "Aggiungi alla schermata Home". Apri l\u2019app dalla nuova icona e comincia da lì: i dati inseriti qui in Safari non passerebbero all\u2019app.'), h('div.pila', {}, h('button.btn.nudo', { onclick: benvenuto2 }, 'Continua lo stesso in Safari')));
+  benvenuto2();
+}
+function benvenuto2() {
+  porta(true, titolo('La Rosa dei Venti'), h('p.tenue', {}, 'Ragazzi, educatori e volontari in un unico posto. I dati restano su questo dispositivo, protetti da password.'),
+    h('div.pila', {}, h('button.btn.primo', { onclick: nuovaPwd }, 'Comincia da zero'), h('button.btn', { onclick: daBackup }, 'Ho già un backup')));
+}
+async function prepara(raw, pwrap, schede) {
+  const k = await sub.generateKey({ name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  app = { id: crypto.randomUUID(), nome: iPhone ? 'iPhone o iPad' : /Android/.test(navigator.userAgent) ? 'Telefono o tablet Android' : 'Computer', minuti: 5 };
+  accesso = { pwd: pwrap, pin: null, gesto: null, bio: null, preferito: 'pwd', errori: 0 };
+  const dek = await aes(raw), righe = await Promise.all(schede.map(r => blocca1(r, dek)));
+  await transazione((m, d) => { m.clear(); d.clear(); m.put(k, 'chiaveDispositivo'); m.put(app, 'app'); m.put(accesso, 'accesso'); righe.forEach(r => d.put(r)); });
+  navigator.storage?.persist?.().catch(() => { });
+  sceltaAccesso(raw);
+}
+function nuovaPwd() {
+  const a = campoPwd('new-password'), b = campoPwd('new-password'), ok = h('input', { type: 'checkbox' }), err = h('p.errore', { role: 'alert' }), vaiB = h('button.btn.primo', { type: 'submit' }, 'Crea la password');
+  porta(false, titolo('Scegli la password'), h('p', {}, 'Protegge i dati e i backup. Subito dopo puoi attivare impronta, PIN o gesto per entrare più in fretta.'),
+    h('form', { novalidate: true, onsubmit: async e => { e.preventDefault(); err.textContent = ''; try { controllaPwd(a.value, b.value); if (!ok.checked) throw new Avviso('Prima scrivi la password in un posto sicuro, poi spunta la casella.'); vaiB.disabled = true; const raw = caso(32); await prepara(raw, await chiudiConPwd(raw, a.value), []); } catch (x) { err.textContent = messaggio(x); vaiB.disabled = false; } } },
+      h('div.pila', {}, campo('Password', a, 'Almeno 10 caratteri. Tre o quattro parole a caso sono facili da ricordare e difficili da indovinare.'), campo('Ripeti la password', b), mostra(a, b)),
+      gridaPwd('Se perdi la password perdi i dati'), h('label.spunta', {}, ok, h('span', {}, 'L\u2019ho scritta in un posto sicuro')), err, h('div.pila', {}, vaiB, h('button.btn.nudo', { type: 'button', onclick: benvenuto2 }, 'Indietro'))));
+}
+async function daBackup() { await moduloFile('Ripristina', async b => { await prepara(b.raw, b.w, b.schede); }); }
+async function sceltaAccesso(raw) {
+  const bioOk = await bioPossibile();
+  const voce = (t, sotto, ok = true) => rigaImp(NOMI[t], accesso[t] ? 'Attivo.' : sotto, accesso[t] ? h('span.tag', {}, 'Attivo') : h('button.btn', { disabled: !ok, onclick: async () => { if (await attiva(t, raw)) sceltaAccesso(raw); } }, 'Attiva'));
+  porta(false, titolo('Come vuoi entrare?'), h('p', { style: 'margin-bottom:18px' }, 'Scegli uno o più metodi per questo dispositivo. La password resta sempre valida.'),
+    h('ul.righe', {}, voce('bio', bioOk ? 'Il più comodo e sicuro.' : location.protocol === 'file:' ? 'Disponibile quando l\u2019app è installata dall\u2019indirizzo web.' : 'Non disponibile su questo dispositivo.', bioOk), voce('pin', 'Da 6 a 12 cifre.'), voce('gesto', 'Un disegno su nove punti.')),
+    h('div.pila', {}, h('button.btn.primo', { onclick: () => entra(raw) }, accesso.pin || accesso.gesto || accesso.bio ? 'Entra' : 'Per ora solo la password')));
+}
+
+/* ---------- Blocco e sblocco ---------- */
+let attivita = Date.now();
+async function entra(raw) {
+  chiave = await aes(raw); attivita = Date.now(); await carica();
+  if (accesso.errori) { accesso.errori = 0; await salvaAccesso(); }
+  const c = await leggiMeta('bozza'); bozza = null;
+  if (c) try { bozza = JSON.parse(dec.decode(await decifra(chiave, c, 'bozza'))); } catch { await scartaBozza(); }
+  if (bozza && via() !== bozza.via) { ignora = true; location.hash = '#/' + bozza.via; }
+  disegna(true);
+}
+async function blocca() {
+  if (!chiave) return;
+  await scriviBozza().catch(console.error);
+  chiave = null; dati = new Map(); modulo1 = null; bozza = null; filtro.q = '';
+  document.querySelectorAll('dialog').forEach(d => d.close()); $('.toast')?.remove();
+  document.title = 'La Rosa dei Venti'; serratura();
+}
+let errPwd = 0;
+function serratura(metodo) {
+  const troppi = accesso.errori >= MAX_ERRORI, ci = k => accesso[k] && !(troppi && (k === 'pin' || k === 'gesto'));
+  metodo = metodo || accesso.preferito; if (!ci(metodo)) metodo = 'pwd';
+  const err = h('p.errore', { role: 'alert' }); let corpo;
+  const prova = async (fare, b) => { err.textContent = ''; if (b) b.disabled = true; try { await entra(await fare()); errPwd = 0; } catch (x) { const m = messaggio(x); if (accesso.errori >= MAX_ERRORI && metodo !== 'pwd' && metodo !== 'bio') { serratura('pwd'); $('.porta .errore').textContent = m; } else err.textContent = m; } finally { if (b) b.disabled = false; } };
+  if (metodo === 'bio') corpo = h('div.pila', {}, h('button.btn.primo', { onclick: e => prova(apriBio, e.currentTarget) }, 'Entra con impronta o volto'));
+  else if (metodo === 'gesto') corpo = h('div.pila', {}, h('p', {}, 'Disegna il tuo gesto'), griglia(v => prova(() => apriCorto('gesto', v))));
+  else {
+    const pin = metodo === 'pin', i = pin ? h('input', { type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: 12 }) : campoPwd(), b = h('button.btn.primo', { type: 'submit' }, 'Entra');
+    corpo = h('form.pila', { novalidate: true, onsubmit: async e => { e.preventDefault(); await prova(async () => {
+      if (pin) return apriCorto('pin', i.value);
+      if (errPwd >= 3) await new Promise(ok => setTimeout(ok, Math.min(30, 2 ** (errPwd - 2)) * 1000));
+      try { return await apriConPwd(accesso.pwd, i.value); } catch (x) { errPwd++; throw x; }
+    }, b); if (i.isConnected) i.select(); } }, campo(pin ? 'PIN' : 'Password', i), !pin && mostra(i), b);
+  }
+  porta(true, titolo('La Rosa dei Venti'), corpo, h('div', { style: 'min-height:26px;margin-top:10px' }, err),
+    h('div.altri', {}, Object.keys(NOMI).filter(k => k !== metodo && ci(k)).map(k => h('button.btn.nudo', { onclick: () => serratura(k) }, NOMI[k])), metodo === 'pwd' && h('button.btn.nudo', { onclick: async () => { if (await chiedi('Password dimenticata', ['Se hai attivato impronta, PIN o gesto, entra con quelli.', h('p', { style: 'margin-top:10px' }, 'Se hai attivato l\u2019impronta, da Impostazioni puoi anche scegliere una nuova password. Altrimenti l\u2019unica strada è svuotare il dispositivo e ricominciare: i dati non si possono recuperare.')], [['Chiudi', null], ['Svuota il dispositivo', true, 'pericolo']])) svuota(); } }, 'Password dimenticata?')));
+  $('.porta input')?.focus();
+}
+for (const e of ['pointerdown', 'keydown', 'wheel', 'touchmove']) addEventListener(e, () => { if (scaduto()) blocca(); else attivita = Date.now(); }, { passive: true, capture: true });
+const scaduto = () => chiave && Date.now() - attivita > app.minuti * 60000;
+setInterval(() => { if (scaduto()) blocca(); }, 10000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) scriviBozza().catch(console.error); else if (scaduto()) blocca(); });
+if (canale) canale.onmessage = async e => { if (e.data === 'svuotato') return location.reload(); if (chiave) { await carica(); if (!modulo1 && !$('dialog')) disegna(); } };
+
+/* ---------- Dati di esempio: tutti inventati ---------- */
+async function caricaEsempi() {
+  const ref = (nome, relazione, n, mail = true, emergenza = false) => ({ id: crypto.randomUUID(), nome, relazione, telefono: `000 000 00${n}`, email: mail ? nome.toLowerCase().replace(/\W+/g, '.') + '@example.com' : '', mail, emergenza, note: '' });
+  const E = [
+    ['ragazzo', { cognome: 'Prova', nome: 'Aurora', nascita: '2009-04-12', ingresso: '2024-10-01', importante: 'Allergia alle noci (esempio).', referenti: [ref('Marta Prova', 'Madre', 11, true, true), ref('Luca Prova', 'Padre', 12)] }],
+    ['ragazzo', { cognome: 'Esempio', nome: 'Bruno', nascita: '2006-09-30', ingresso: '2023-01-15', referenti: [ref('Elena Esempio', 'Madre', 13, true, true)] }],
+    ['ragazzo', { cognome: 'Fittizi', nome: 'Carla', nascita: '2001-02-03', email: 'carla.fittizi@example.com', ricevemail: true, referenti: [ref('Piero Fittizi', 'Fratello / sorella', 14, false, true)] }],
+    ['ragazzo', { cognome: 'Inventati', nome: 'Dario', nascita: '2011-12-19', referenti: [ref('Rosa Inventati', 'Nonno / nonna', 15, false, false)] }],
+    ['ragazzo', { cognome: 'Finti', nome: 'Emma', nascita: '1999-06-08', stato: 'archiviato', archiviatoIl: '2026-06-30', motivo: 'Trasferita (esempio).', referenti: [] }],
+    ['educatore', { cognome: 'Modello', nome: 'Francesca', telefono: '000 000 0021', email: 'francesca.modello@example.com', rapporto: 'Partita IVA', competenze: 'musica, LIS', disponibilita: 'Lunedì e mercoledì pomeriggio', emerNome: 'Ugo Modello', emerTel: '000 000 0022' }],
+    ['educatore', { cognome: 'Campione', nome: 'Giorgio', telefono: '000 000 0023', email: 'giorgio.campione@example.com', rapporto: 'Collaborazione', competenze: 'teatro, patente B' }],
+    ['volontario', { cognome: 'Simulati', nome: 'Irene', telefono: '000 000 0031', email: 'irene.simulati@example.com', registro: '2025-09-01', competenze: 'cucina', emerNome: 'Leo Simulati', emerTel: '000 000 0032' }],
+    ['volontario', { cognome: 'Ipotetici', nome: 'Nino', telefono: '000 000 0033', competenze: 'patente B' }]];
+  try { await scrivi(E.map(([tipo, v]) => { const n = aggiorna(null, { stato: 'attivo', ...v, esempio: true }); n.tipo = tipo; return n; })); disegna(); toast('Dati di esempio caricati.'); } catch (x) { toast(messaggio(x)); }
+}
+
+/* ---------- Avvio ---------- */
+(async () => {
+  if (!window.isSecureContext || !sub || !window.indexedDB) return porta(true, titolo('Browser non adatto'), h('p', {}, 'Apri l\u2019app con una versione aggiornata di Chrome, Edge o Safari, dal suo indirizzo https.'));
+  try { await apriDb(); app = await leggiMeta('app'); accesso = await leggiMeta('accesso'); } catch (x) { console.error(x); return porta(true, titolo('Non riesco ad aprire i dati'), h('p', {}, 'Chiudi le altre finestre dell\u2019app e riprova. La navigazione in incognito non va bene.')); }
+  app && accesso ? serratura() : benvenuto();
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    const reg = await navigator.serviceWorker.register('sw.js').catch(console.error); if (!reg) return;
+    const proponi = () => reg.waiting && navigator.serviceWorker.controller && toast('C\u2019è una nuova versione.', 'Aggiorna', async () => { await scriviBozza().catch(console.error); navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); reg.waiting?.postMessage('attiva'); });
+    proponi(); reg.addEventListener('updatefound', () => { const n = reg.installing; n?.addEventListener('statechange', () => n.state === 'installed' && proponi()); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => { }); });
+  }
+})();</script>
+</body>
+</html>
